@@ -16,6 +16,7 @@ export const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 
 // Initialize Cloud Firestore with persistent cache settings
+// This replaces getFirestore() and enableIndexedDbPersistence()
 export const db = initializeFirestore(app, {
   localCache: persistentLocalCache()
 });

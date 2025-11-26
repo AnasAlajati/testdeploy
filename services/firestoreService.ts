@@ -27,6 +27,8 @@ export const subscribeToIdeas = (callback: (ideas: Idea[]) => void) => {
       ...doc.data()
     })) as Idea[];
     callback(ideas);
+  }, (error) => {
+    console.error("Error listening to ideas:", error);
   });
 };
 
@@ -38,7 +40,7 @@ export const addIdea = async (idea: NewIdea) => {
     await addDoc(collection(db, COLLECTION_NAME), {
       ...idea,
       votes: 0,
-      createdAt: Date.now() // Using client timestamp for simpler sorting in this demo, usually serverTimestamp() is better
+      createdAt: Date.now() // Using client timestamp for simpler sorting in this demo
     });
   } catch (error) {
     console.error("Error adding document: ", error);
@@ -50,15 +52,25 @@ export const addIdea = async (idea: NewIdea) => {
  * Increment the vote count for an idea
  */
 export const voteIdea = async (id: string) => {
-  const ideaRef = doc(db, COLLECTION_NAME, id);
-  await updateDoc(ideaRef, {
-    votes: increment(1)
-  });
+  try {
+    const ideaRef = doc(db, COLLECTION_NAME, id);
+    await updateDoc(ideaRef, {
+      votes: increment(1)
+    });
+  } catch (error) {
+    console.error("Error voting for idea:", error);
+    throw error;
+  }
 };
 
 /**
  * Delete an idea
  */
 export const deleteIdea = async (id: string) => {
-  await deleteDoc(doc(db, COLLECTION_NAME, id));
+  try {
+    await deleteDoc(doc(db, COLLECTION_NAME, id));
+  } catch (error) {
+    console.error("Error deleting idea:", error);
+    throw error;
+  }
 };
