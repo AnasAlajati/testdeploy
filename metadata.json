@@ -1,0 +1,5 @@
+{
+  "name": "IdeaFlow - Realtime Firestore Demo",
+  "description": "A collaborative idea board demonstrating real-time Firebase Firestore capabilities including CRUD operations and live updates.",
+  "requestFramePermissions": []
+}
